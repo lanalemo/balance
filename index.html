@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Від воркоголізму до балансу 🍋 Чек-лист особливого літа</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow: #F2E394;
+    --yellow-vivid: #EED971;
+    --yellow-pale: #fdf8d8;
+    --green: #B9D3B4;
+    --green-dark: #85b87d;
+    --green-deep: #5a9a52;
+    --text: #2C3E35;
+    --text-light: #5a7060;
+    --white: #FFFFFF;
+    --radius: 20px;
+    --shadow: 0 4px 24px rgba(44,62,53,0.10);
+    --shadow-hover: 0 8px 32px rgba(44,62,53,0.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--yellow);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 32px 16px 80px;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  .deco { position: fixed; border-radius: 50%; pointer-events: none; z-index: 0; }
+  .deco-1 { width: 380px; height: 380px; background: radial-gradient(circle at 40% 40%, #fff7a0 0%, #f5d94e44 60%, transparent 100%); top: -120px; right: -100px; }
+  .deco-2 { width: 260px; height: 260px; background: radial-gradient(circle at 60% 60%, #b9d2b755 0%, transparent 80%); bottom: -80px; left: -80px; }
+  .deco-3 { width: 140px; height: 140px; background: radial-gradient(circle at 50% 50%, #eed97133 0%, transparent 80%); top: 38%; left: 3%; }
+  .deco-4 { width: 90px; height: 90px; background: radial-gradient(circle at 50% 50%, #b9d2b777 0%, transparent 80%); top: 18%; right: 4%; }
+  .deco-5 { width: 60px; height: 60px; background: radial-gradient(circle at 50% 50%, #eed97155 0%, transparent 80%); bottom: 20%; right: 8%; }
+
+  .float-lemon {
+    position: fixed;
+    pointer-events: none;
+    z-index: 0;
+    animation: floatSway 8s ease-in-out infinite;
+  }
+  .float-lemon:nth-of-type(1)  { font-size: 2.2rem;  top: 5%;   left: 1%;   opacity:.22; animation-delay:0s;   animation-duration:7s; }
+  .float-lemon:nth-of-type(2)  { font-size: 1.4rem;  top: 50%;  right: 1%;  opacity:.20; animation-delay:1.5s; animation-duration:9s; }
+  .float-lemon:nth-of-type(3)  { font-size: 1.8rem;  bottom:10%;left: 3%;   opacity:.22; animation-delay:3s;   animation-duration:8s; }
+  .float-lemon:nth-of-type(4)  { font-size: 2.8rem;  top: 25%;  right: 2%;  opacity:.13; animation-delay:0.8s; animation-duration:10s; }
+  .float-lemon:nth-of-type(5)  { font-size: 1.2rem;  top: 68%;  left: 1.5%; opacity:.22; animation-delay:2.2s; animation-duration:6s; }
+  .float-lemon:nth-of-type(6)  { font-size: 3.2rem;  top: 42%;  left: 0.5%; opacity:.10; animation-delay:4.5s; animation-duration:11s; }
+  .float-lemon:nth-of-type(7)  { font-size: 1.6rem;  bottom:28%;right: 1.5%;opacity:.22; animation-delay:1s;   animation-duration:8.5s; }
+  .float-lemon:nth-of-type(8)  { font-size: 2rem;    top: 80%;  right: 4%;  opacity:.16; animation-delay:3.5s; animation-duration:7.5s; }
+  .float-lemon:nth-of-type(9)  { font-size: 1rem;    top: 14%;  right: 7%;  opacity:.22; animation-delay:5s;   animation-duration:9s; }
+  .float-lemon:nth-of-type(10) { font-size: 1.4rem;  bottom:43%;left: 1%;   opacity:.18; animation-delay:6s;   animation-duration:7s; }
+  .float-lemon:nth-of-type(11) { font-size: 3.6rem;  top: 60%;  right: 0%;  opacity:.08; animation-delay:2s;   animation-duration:12s; }
+  .float-lemon:nth-of-type(12) { font-size: 1.1rem;  top: 35%;  left: 2%;   opacity:.20; animation-delay:3.8s; animation-duration:7.5s; }
+  .float-lemon:nth-of-type(13) { font-size: 2.4rem;  bottom:5%; right: 3%;  opacity:.14; animation-delay:1.2s; animation-duration:10s; }
+  .float-lemon:nth-of-type(14) { font-size: 1.3rem;  top: 88%;  left: 6%;   opacity:.20; animation-delay:4s;   animation-duration:8s; }
+  .float-lemon:nth-of-type(15) { font-size: 4rem;    top: 2%;   right: 0%;  opacity:.07; animation-delay:0.5s; animation-duration:13s; }
+  .float-lemon:nth-of-type(16) { font-size: 1.5rem;  top: 75%;  left: 0.5%; opacity:.18; animation-delay:5.5s; animation-duration:9s; }
+  .float-lemon:nth-of-type(17) { font-size: 2rem;    top: 20%;  left: 0%;   opacity:.12; animation-delay:2.7s; animation-duration:11s; }
+  .float-lemon:nth-of-type(18) { font-size: 1.2rem;  bottom:60%;right: 2%;  opacity:.22; animation-delay:6.5s; animation-duration:7s; }
+  .float-lemon:nth-of-type(19) { font-size: 2.6rem;  bottom:20%;left: 0%;   opacity:.09; animation-delay:3.2s; animation-duration:12s; }
+  .float-lemon:nth-of-type(20) { font-size: 1rem;    top: 47%;  right: 5%;  opacity:.20; animation-delay:7s;   animation-duration:8s; }
+
+  @keyframes floatSway {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-18px) rotate(5deg); }
+  }
+
+  /* ---- LAYOUT ---- */
+  .container {
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ---- HERO HEADER ---- */
+  .hero {
+    text-align: center;
+    padding: 20px 0 32px;
+    animation: fadeUp 0.6s cubic-bezier(.22,1,.36,1) both;
+  }
+
+  .lemon-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .lemon-slice {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--yellow-vivid);
+    position: relative;
+    box-shadow: 0 3px 14px #eed97177;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .lemon-slice::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    background: #fdf6b2;
+    box-shadow: inset 0 0 0 2px #eed97188;
+  }
+  .lemon-slice::after {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border-radius: 50%;
+    background: #fff8c0;
+  }
+  .lemon-slice.sm { width: 30px; height: 30px; opacity: .7; }
+  .lemon-slice.sm::before { inset: 3px; }
+  .lemon-slice.sm::after { inset: 8px; }
+  .lemon-slice.lg { width: 58px; height: 58px; }
+  .lemon-slice.lg::before { inset: 5px; }
+  .lemon-slice.lg::after { inset: 16px; }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--green);
+    color: var(--text);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 99px;
+    margin-bottom: 14px;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--text);
+  }
+
+  .hero-sub {
+    font-size: 0.97rem;
+    color: var(--text-light);
+    line-height: 1.7;
+    max-width: 480px;
+    margin: 0 auto 28px;
+  }
+
+  /* ---- GLOBAL PROGRESS ---- */
+  .global-progress-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px 28px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.7s cubic-bezier(.22,1,.36,1) 0.1s both;
+  }
+
+  .gp-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .gp-label {
+    font-size: 0.82rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-light);
+  }
+
+  .gp-count {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1;
+  }
+  .gp-count span {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
+  }
+
+  .gp-bar-wrap {
+    width: 100%;
+    height: 10px;
+    background: var(--yellow);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .gp-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green-dark), var(--green-deep));
+    border-radius: 99px;
+    transition: width 0.6s cubic-bezier(.22,1,.36,1);
+    min-width: 0%;
+  }
+
+  .gp-mood {
+    font-size: 0.88rem;
+    color: var(--text-light);
+    font-weight: 600;
+    text-align: center;
+    transition: all 0.3s;
+  }
+
+  /* ---- CATEGORIES ---- */
+  .category {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+    overflow: hidden;
+    animation: fadeUp 0.6s cubic-bezier(.22,1,.36,1) both;
+    transition: box-shadow 0.3s ease;
+  }
+  .category:hover {
+    box-shadow: var(--shadow-hover);
+  }
+
+  .cat-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 24px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s;
+  }
+  .cat-header:hover { background: #fafdf8; }
+  .cat-header:active { background: #f4faf2; }
+
+  .cat-icon {
+    font-size: 1.6rem;
+    line-height: 1;
+    flex-shrink: 0;
+    width: 44px; height: 44px;
+    background: var(--yellow-pale);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 8px #eed97133;
+  }
+
+  .cat-info { flex: 1; }
+  .cat-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+    margin-bottom: 3px;
+  }
+  .cat-progress-text {
+    font-size: 0.78rem;
+    color: var(--text-light);
+    font-weight: 700;
+  }
+
+  .cat-mini-bar-wrap {
+    width: 80px;
+    height: 5px;
+    background: var(--yellow);
+    border-radius: 99px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .cat-mini-bar {
+    height: 100%;
+    background: var(--green-dark);
+    border-radius: 99px;
+    transition: width 0.5s cubic-bezier(.22,1,.36,1);
+  }
+
+  .cat-chevron {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    transition: transform 0.3s cubic-bezier(.22,1,.36,1);
+    flex-shrink: 0;
+  }
+  .cat-chevron.open { transform: rotate(180deg); }
+
+  /* ---- TASKS ---- */
+  .tasks-wrap {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(.22,1,.36,1);
+  }
+  .tasks-wrap.open { max-height: 1000px; }
+
+  .tasks-inner {
+    padding: 0 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .task-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 13px 16px;
+    border-radius: 14px;
+    background: #fafdf8;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .task-item:hover {
+    border-color: var(--yellow-vivid);
+    background: #fffde8;
+    transform: translateX(2px);
+  }
+  .task-item.done {
+    background: #f0f8ee;
+    border-color: var(--green);
+  }
+  .task-item.done:hover {
+    border-color: var(--green-dark);
+    background: #e8f5e5;
+  }
+
+  /* ripple on check */
+  .task-item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--green);
+    opacity: 0;
+    transform: scale(0);
+    border-radius: 14px;
+    pointer-events: none;
+    transition: opacity 0.3s, transform 0.4s;
+  }
+  .task-item.pop::after {
+    opacity: 0.25;
+    transform: scale(1);
+  }
+
+  .task-check {
+    flex-shrink: 0;
+    width: 22px; height: 22px;
+    border-radius: 7px;
+    border: 2.5px solid #c8dcc4;
+    background: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.25s cubic-bezier(.22,1,.36,1);
+    margin-top: 1px;
+    position: relative;
+    z-index: 1;
+  }
+  .task-item.done .task-check {
+    background: var(--green-dark);
+    border-color: var(--green-dark);
+    animation: checkBounce 0.4s cubic-bezier(.22,1,.36,1);
+  }
+
+  @keyframes checkBounce {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.35); }
+    70% { transform: scale(0.9); }
+    100% { transform: scale(1); }
+  }
+
+  .task-check svg {
+    width: 12px; height: 12px;
+    stroke: var(--white);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0;
+    transform: scale(0);
+    transition: all 0.2s cubic-bezier(.22,1,.36,1) 0.05s;
+  }
+  .task-item.done .task-check svg {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .task-text {
+    font-size: 0.93rem;
+    line-height: 1.55;
+    color: var(--text);
+    font-weight: 600;
+    transition: all 0.25s;
+    position: relative;
+    z-index: 1;
+  }
+  .task-item.done .task-text {
+    color: var(--text-light);
+    text-decoration: line-through;
+    text-decoration-color: var(--green-dark);
+  }
+
+  .task-done-badge {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%) scale(0);
+    font-size: 0.75rem;
+    background: var(--green);
+    color: var(--green-deep);
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 99px;
+    opacity: 0;
+    transition: all 0.3s 0.1s;
+    z-index: 1;
+  }
+  .task-item.done .task-done-badge {
+    transform: translateY(-50%) scale(1);
+    opacity: 1;
+  }
+
+  /* ---- CATEGORY COMPLETE BANNER ---- */
+  .cat-complete-banner {
+    margin: 0 24px 16px;
+    padding: 10px 16px;
+    background: linear-gradient(135deg, #d4edce, #e8f5e5);
+    border-radius: 12px;
+    text-align: center;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--green-deep);
+    display: none;
+    animation: popIn 0.4s cubic-bezier(.22,1,.36,1);
+  }
+  .cat-complete-banner.show { display: block; }
+
+  @keyframes popIn {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  /* ---- CELEBRATION OVERLAY ---- */
+  #celebration {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(242,227,148,0.92);
+    backdrop-filter: blur(6px);
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    animation: fadeIn 0.5s ease;
+  }
+  #celebration.show { display: flex; }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .cel-inner {
+    background: var(--white);
+    border-radius: 28px;
+    padding: 44px 36px;
+    max-width: 400px;
+    box-shadow: 0 16px 60px rgba(44,62,53,0.2);
+    animation: popIn 0.5s 0.1s cubic-bezier(.22,1,.36,1) both;
+  }
+  .cel-lemons { font-size: 3rem; letter-spacing: 6px; margin-bottom: 16px; }
+  .cel-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+  .cel-body { font-size: 0.95rem; color: var(--text-light); line-height: 1.7; margin-bottom: 28px; }
+  .btn-cel {
+    display: inline-block;
+    padding: 14px 32px;
+    background: var(--yellow-vivid);
+    color: var(--text);
+    border: none;
+    border-radius: var(--radius);
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 18px #eed97166;
+  }
+  .btn-cel:hover { background: var(--green); transform: translateY(-2px); }
+
+  /* ---- FOOTER ---- */
+  .footer-spacer { height: 40px; }
+
+  /* ---- RESET BUTTON ---- */
+  .reset-wrap {
+    text-align: center;
+    margin-top: 32px;
+    animation: fadeUp 0.6s cubic-bezier(.22,1,.36,1) 0.4s both;
+  }
+  .btn-reset {
+    background: none;
+    border: 2px solid #c8dcc4;
+    border-radius: 99px;
+    padding: 10px 24px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .btn-reset:hover {
+    border-color: var(--green-dark);
+    color: var(--green-deep);
+    background: #f0f8ee;
+  }
+
+  /* ---- ANIMATIONS ---- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* stagger categories */
+  .category:nth-child(1) { animation-delay: 0.15s; }
+  .category:nth-child(2) { animation-delay: 0.20s; }
+  .category:nth-child(3) { animation-delay: 0.25s; }
+  .category:nth-child(4) { animation-delay: 0.30s; }
+  .category:nth-child(5) { animation-delay: 0.35s; }
+  .category:nth-child(6) { animation-delay: 0.40s; }
+  .category:nth-child(7) { animation-delay: 0.45s; }
+  .category:nth-child(8) { animation-delay: 0.50s; }
+  .category:nth-child(9) { animation-delay: 0.55s; }
+  .category:nth-child(10) { animation-delay: 0.60s; }
+
+  /* ---- CONFETTI CANVAS ---- */
+  #confetti-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+    display: none;
+  }
+
+  /* ---- SCROLLBAR ---- */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--yellow); }
+  ::-webkit-scrollbar-thumb { background: var(--green-dark); border-radius: 99px; }
+
+  @media (max-width: 480px) {
+    .cat-header { padding: 16px 18px; gap: 10px; }
+    .tasks-inner { padding: 0 14px 16px; }
+    .task-item { padding: 12px 13px; gap: 11px; }
+    .gp-count { font-size: 1.3rem; }
+    .global-progress-card { padding: 20px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- bg decor -->
+<div class="deco deco-1"></div>
+<div class="deco deco-2"></div>
+<div class="deco deco-3"></div>
+<div class="deco deco-4"></div>
+<div class="deco deco-5"></div>
+<div class="float-lemon">🍋</div>
+<div class="float-lemon">🍋</div>
+<div class="float-lemon">🍋</div>
+<div class="float-lemon">🍋</div>
+<div class="float-lemon">🍋</div>
+<div class="float-lemon">🍋</div>
+<div class="float-lemon">🍋</div>
+<div class="float-lemon">🍋</div>
+<div class="float-lemon">🍋</div>
+<div class="float-lemon">🍋</div>
+<div class="float-lemon">🍋</div>
+<div class="float-lemon">🍋</div>
+<div class="float-lemon">🍋</div>
+<div class="float-lemon">🍋</div>
+<div class="float-lemon">🍋</div>
+<div class="float-lemon">🍋</div>
+<div class="float-lemon">🍋</div>
+<div class="float-lemon">🍋</div>
+<div class="float-lemon">🍋</div>
+<div class="float-lemon">🍋</div>
+
+<canvas id="confetti-canvas"></canvas>
+
+<!-- CELEBRATION -->
+<div id="celebration">
+  <div class="cel-inner">
+    <div class="cel-lemons">🍋🌟🍋</div>
+    <div class="cel-title">Ти зробила це!</div>
+    <p class="cel-body">Всі 50 пунктів виконані! Це вже не просто чек-лист — це твоє особливе літо. Пишаємося тобою разом з усіма лимончиками 🍋</p>
+    <button class="btn-cel" onclick="closeCelebration()">Закрити і насолоджуватись 🌿</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="lemon-row">
+      <div class="lemon-slice sm"></div>
+      <div class="lemon-slice lg"></div>
+      <div class="lemon-slice"></div>
+      <div class="lemon-slice lg"></div>
+      <div class="lemon-slice sm"></div>
+    </div>
+    <div class="hero-badge">🍋 Чек-лист особливого літа</div>
+    <h1 class="hero-title">Від воркоголізму<br>до <em>балансу</em></h1>
+    <p class="hero-sub">50 справ, які допоможуть нарешті відпустити і знайти рівновагу між роботою і життям. Тикай, виконуй, відмічай ✨</p>
+  </div>
+
+  <!-- GLOBAL PROGRESS -->
+  <div class="global-progress-card">
+    <div class="gp-top">
+      <div class="gp-label">Загальний прогрес</div>
+      <div class="gp-count" id="gp-count">0 <span>/ 50</span></div>
+    </div>
+    <div class="gp-bar-wrap">
+      <div class="gp-bar-fill" id="gp-bar" style="width:0%"></div>
+    </div>
+    <div class="gp-mood" id="gp-mood">🌱 Починай — кожна галочка наближає до мрії!</div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <div id="categories-wrap"></div>
+
+  <!-- RESET -->
+  <div class="reset-wrap">
+    <button class="btn-reset" onclick="resetAll()">↺ Почати з нуля</button>
+  </div>
+
+  <div class="footer-spacer"></div>
+</div>
+
+<script>
+const STORAGE_KEY = 'summer_checklist_2025_workaholic';
+
+const categories = [
+  {
+    name: 'Робота з клієнтами',
+    icon: '🤝',
+    tasks: [
+      'Проаналізувати поточних клієнтів та зрозуміти, з ким ти недозаробляєш',
+      'Почати делегувати робочу рутину, яку сама не любиш',
+      'Скласти чіткий графік роботи і не виходити з нього',
+      'Відмовитись від клієнта, з яким не співпадають цінності',
+      'Знайти нового клієнта з новим прайсом та комфортними умовами',
+    ]
+  },
+  {
+    name: 'Позиціонування в роботі',
+    icon: '🎯',
+    tasks: [
+      'Чітко визначити, в якій області тобі більш за все цікаво розвиватись',
+      'Зібрати відгуки від поточних або колишніх клієнтів',
+      'Оновити шапку профілю в інстаграм',
+      'Викласти допис про свої послуги',
+      'Зробити розсилку 50 потенційним клієнтам',
+    ]
+  },
+  {
+    name: 'Життя поза роботою',
+    icon: '☀️',
+    tasks: [
+      'Зустріти світанок з кимось з близьких',
+      'Дозволити собі прожити 2 дні поспіль без планів і просто байдикувати',
+      'Сходити на концерт',
+      'Відвідати творчий майстер-клас',
+      'Спробувати новий вид спорту або розваг, який не пробували до цього',
+    ]
+  },
+  {
+    name: 'Гроші та стабільність',
+    icon: '💛',
+    tasks: [
+      'Почати вести доходи в застосунку або в табличці, щоб бачити свій прогрес',
+      'Запланувати місяць без спонтанних покупок і навчитись зважувати кожну покупку хоча б 3 дні',
+      'Прописати омріяну щомісячну фінансову ціль (реальну) та шлях її досягнення',
+      'Відкрити банку в Моно і поставити якусь суму на автосписання для накопичення',
+      'Продумати свою продуктову лінійку та ціни послуг',
+    ]
+  },
+  {
+    name: 'Ріст і оточення',
+    icon: '🚀',
+    tasks: [
+      'Знайти ментора або наставника у своїй ніші',
+      'Написати список з 20 причин, чому ти можеш вважати себе класним спеціалістом',
+      'Стати учасником регулярного майстер-майнду',
+      'Прописати план підвищення кваліфікації безкоштовними методами: відео, книги',
+      'Проаналізувати неуспішні проекти і зрозуміти, чому саме там не вийшло',
+    ]
+  },
+  {
+    name: 'Системи та автоматизація',
+    icon: '⚙️',
+    tasks: [
+      'Провести ревізію свого дня: куди йде час?',
+      'Автоматизувати 3 повторювані процеси (аналіз, постинг)',
+      'Прописати регламенти своєї роботи для кожного проекту',
+      'Практика: тиждень не починати нову дію, доки не закінчиш попередню',
+      'Завести зручний планер та не перевантажувати себе задачами',
+    ]
+  },
+  {
+    name: 'Внутрішня робота',
+    icon: '💫',
+    tasks: [
+      'Пограти в трансформаційну гру "Ліла", щоб дізнатись більше про сторони, які тебе гальмують',
+      'Записати собі голосове у майбутнє, яке отримаєш через рік (поставити на авто.відправку)',
+      'Робити практику "ранкові сторінки" 10 днів поспіль: виписувати усі свої думки на папір',
+      'Влаштувати відверту розмову з собою і зрозуміти, чому ти досі не маєш того, чого хочеш',
+      'Прописати список, що тебе зараз не влаштовує і по 3 гіпотези, як це виправити',
+    ]
+  },
+  {
+    name: 'Тіло та здоровʼя',
+    icon: '🌿',
+    tasks: [
+      'Зробити повний чек-ап організму',
+      'Привчити себе не брати телефон за 2 години до сну і 1 годину після пробудження',
+      'Записатись на масаж або тілесну практику',
+      'Провести 2 дні з повністю виключеним телефоном',
+      'Влаштувати челендж зі спорту і виконувати хоча б мінімальні фізичні вправи щодня',
+    ]
+  },
+  {
+    name: 'Оточення',
+    icon: '🏡',
+    tasks: [
+      'Вступити в онлайн або офлайн комʼюніті людей за інтересами',
+      'Позбутись від однієї людини, яка не відповідає твоїм цінностям (не буквально, а в своєму житті))',
+      'Підписатись на блогерів, які надихатимуть змінювати життя на краще',
+      'Відвідати нетворкінг-подію',
+      'Поїхати з друзями за місто або в якусь нову локацію',
+    ]
+  },
+  {
+    name: 'Бонусні задачі',
+    icon: '🍋',
+    tasks: [
+      'Почати вести щоденник вдячності',
+      'Дозволити собі весь день плювати в стелю',
+      'Прочитати 5 книжок з саморозвитку',
+      'Придбати річ, яку давно хотіла',
+      'Відкрити інвестиційний рахунок',
+    ]
+  },
+];
+
+const moods = [
+  { pct: 0,   text: '🌱 Починай — кожна галочка наближає до мрії!' },
+  { pct: 10,  text: '✨ Чудовий старт! Ти вже рухаєшся вперед.' },
+  { pct: 20,  text: '🍋 Лимончики пишаються! Продовжуй у тому ж дусі.' },
+  { pct: 40,  text: '💛 Майже половина! Ти неймовірна.' },
+  { pct: 50,  text: '🌟 Рівно половина! Найскладніше — позаду.' },
+  { pct: 70,  text: '🚀 70%! Це літо вже точно особливе.' },
+  { pct: 90,  text: '🔥 Залишається зовсім небагато — фінальний ривок!' },
+  { pct: 100, text: '🏆 Всі 50 виконані! Ти — легенда цього літа!' },
+];
+
+// State
+let state = {};
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) state = JSON.parse(saved);
+  } catch(e) {}
+  // fill missing
+  categories.forEach((cat, ci) => {
+    if (!state[ci]) state[ci] = {};
+    cat.tasks.forEach((_, ti) => {
+      if (state[ci][ti] === undefined) state[ci][ti] = false;
+    });
+  });
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+}
+
+function getTotalDone() {
+  let n = 0;
+  categories.forEach((cat, ci) => {
+    cat.tasks.forEach((_, ti) => { if (state[ci][ti]) n++; });
+  });
+  return n;
+}
+
+function getCatDone(ci) {
+  return categories[ci].tasks.filter((_, ti) => state[ci][ti]).length;
+}
+
+function updateGlobalProgress() {
+  const done = getTotalDone();
+  const total = 50;
+  const pct = Math.round((done / total) * 100);
+  document.getElementById('gp-count').innerHTML = `${done} <span>/ ${total}</span>`;
+  document.getElementById('gp-bar').style.width = pct + '%';
+  // mood
+  let mood = moods[0];
+  for (const m of moods) { if (pct >= m.pct) mood = m; }
+  document.getElementById('gp-mood').textContent = mood.text;
+}
+
+function updateCatProgress(ci) {
+  const done = getCatDone(ci);
+  const total = categories[ci].tasks.length;
+  const pct = Math.round((done / total) * 100);
+  const bar = document.getElementById(`cat-bar-${ci}`);
+  const label = document.getElementById(`cat-label-${ci}`);
+  const banner = document.getElementById(`cat-banner-${ci}`);
+  if (bar) bar.style.width = pct + '%';
+  if (label) label.textContent = `${done} / ${total}`;
+  if (banner) {
+    banner.classList.toggle('show', done === total);
+  }
+}
+
+function toggleTask(ci, ti) {
+  state[ci][ti] = !state[ci][ti];
+  saveState();
+
+  const item = document.getElementById(`task-${ci}-${ti}`);
+  if (!item) return;
+
+  if (state[ci][ti]) {
+    item.classList.add('pop');
+    setTimeout(() => item.classList.remove('pop'), 400);
+    item.classList.add('done');
+  } else {
+    item.classList.remove('done');
+  }
+
+  updateCatProgress(ci);
+  updateGlobalProgress();
+
+  // check full completion
+  if (getTotalDone() === 50) {
+    setTimeout(() => {
+      launchConfetti();
+      document.getElementById('celebration').classList.add('show');
+    }, 600);
+  }
+}
+
+function toggleCategory(ci) {
+  const wrap = document.getElementById(`tasks-wrap-${ci}`);
+  const chevron = document.getElementById(`chevron-${ci}`);
+  const isOpen = wrap.classList.contains('open');
+  wrap.classList.toggle('open', !isOpen);
+  chevron.classList.toggle('open', !isOpen);
+}
+
+function renderCategories() {
+  const container = document.getElementById('categories-wrap');
+  container.innerHTML = '';
+
+  categories.forEach((cat, ci) => {
+    const catDone = getCatDone(ci);
+    const catTotal = cat.tasks.length;
+    const catPct = Math.round((catDone / catTotal) * 100);
+    const allDone = catDone === catTotal;
+
+    const catEl = document.createElement('div');
+    catEl.className = 'category';
+
+    catEl.innerHTML = `
+      <div class="cat-header" onclick="toggleCategory(${ci})">
+        <div class="cat-icon">${cat.icon}</div>
+        <div class="cat-info">
+          <div class="cat-name">${cat.name}</div>
+          <div class="cat-progress-text" id="cat-label-${ci}">${catDone} / ${catTotal}</div>
+        </div>
+        <div class="cat-mini-bar-wrap">
+          <div class="cat-mini-bar" id="cat-bar-${ci}" style="width:${catPct}%"></div>
+        </div>
+        <div class="cat-chevron ${ci === 0 ? 'open' : ''}" id="chevron-${ci}">▾</div>
+      </div>
+      <div class="cat-complete-banner ${allDone ? 'show' : ''}" id="cat-banner-${ci}">
+        🎉 Розділ повністю виконано! Ти — зірка!
+      </div>
+      <div class="tasks-wrap ${ci === 0 ? 'open' : ''}" id="tasks-wrap-${ci}">
+        <div class="tasks-inner">
+          ${cat.tasks.map((task, ti) => `
+            <div class="task-item ${state[ci][ti] ? 'done' : ''}" id="task-${ci}-${ti}" onclick="toggleTask(${ci}, ${ti})">
+              <div class="task-check">
+                <svg viewBox="0 0 12 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <polyline points="1,5 4.5,8.5 11,1"/>
+                </svg>
+              </div>
+              <div class="task-text">${task}</div>
+              <div class="task-done-badge">✓</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+
+    container.appendChild(catEl);
+  });
+}
+
+function resetAll() {
+  if (!confirm('Скинути весь прогрес? Це дію не можна відмінити.')) return;
+  categories.forEach((cat, ci) => {
+    cat.tasks.forEach((_, ti) => { state[ci][ti] = false; });
+  });
+  saveState();
+  renderCategories();
+  updateGlobalProgress();
+}
+
+function closeCelebration() {
+  document.getElementById('celebration').classList.remove('show');
+  document.getElementById('confetti-canvas').style.display = 'none';
+}
+
+// ---- CONFETTI ----
+function launchConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  canvas.style.display = 'block';
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const colors = ['#EED971','#B9D3B4','#7aaa72','#fff8c0','#fdf6b2','#4e8647'];
+  const pieces = Array.from({ length: 120 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * -canvas.height,
+    w: Math.random() * 10 + 5,
+    h: Math.random() * 6 + 4,
+    color: colors[Math.floor(Math.random() * colors.length)],
+    rot: Math.random() * 360,
+    rotSpeed: (Math.random() - 0.5) * 6,
+    vx: (Math.random() - 0.5) * 2,
+    vy: Math.random() * 4 + 2,
+  }));
+
+  let frame;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    let alive = false;
+    pieces.forEach(p => {
+      if (p.y < canvas.height + 20) alive = true;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.rotSpeed;
+      ctx.save();
+      ctx.translate(p.x + p.w / 2, p.y + p.h / 2);
+      ctx.rotate(p.rot * Math.PI / 180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+    if (alive) frame = requestAnimationFrame(draw);
+    else canvas.style.display = 'none';
+  }
+  draw();
+}
+
+// ---- INIT ----
+loadState();
+renderCategories();
+updateGlobalProgress();
+</script>
+</body>
+</html>
